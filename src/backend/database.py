@@ -2,6 +2,9 @@
 MongoDB database configuration and setup for Mergington High School API
 """
 
+from datetime import datetime, timedelta
+from uuid import uuid4
+
 from pymongo import MongoClient
 from argon2 import PasswordHasher, exceptions as argon2_exceptions
 
@@ -10,6 +13,7 @@ client = MongoClient('mongodb://localhost:27017/')
 db = client['mergington_high']
 activities_collection = db['activities']
 teachers_collection = db['teachers']
+announcements_collection = db['announcements']
 
 # Methods
 
@@ -49,6 +53,21 @@ def init_database():
         for teacher in initial_teachers:
             teachers_collection.insert_one(
                 {"_id": teacher["username"], **teacher})
+
+    # Initialize announcements if empty
+    if announcements_collection.count_documents({}) == 0:
+        now = datetime.utcnow()
+        for announcement in initial_announcements:
+            announcements_collection.insert_one({
+                "_id": uuid4().hex,
+                "message": announcement["message"],
+                "starts_at": announcement.get("starts_at"),
+                "expires_at": announcement["expires_at"],
+                "created_by": announcement.get("created_by", "principal"),
+                "updated_by": announcement.get("updated_by", "principal"),
+                "created_at": now,
+                "updated_at": now,
+            })
 
 
 # Initial database if empty
@@ -186,6 +205,17 @@ initial_activities = {
         "participants": ["william@mergington.edu", "jacob@mergington.edu"]
     }
 }
+
+# Sample announcements seeded on first run
+initial_announcements = [
+    {
+        "message": "Activity registration is open until the end of the month. Don't lose your spot!",
+        "starts_at": None,
+        "expires_at": datetime.utcnow() + timedelta(days=30),
+        "created_by": "principal",
+        "updated_by": "principal",
+    }
+]
 
 initial_teachers = [
     {
