@@ -12,10 +12,12 @@
     />
   </head>
   <body>
-    <div class="announcement-banner" role="region" aria-label="Announcement">
-      <span aria-hidden="true">📢</span>
-      Activity registration is open until the end of the month. Don't lose your spot!
-    </div>
+    <div
+      id="announcements-banner"
+      class="announcements-banner hidden"
+      role="region"
+      aria-label="School announcements"
+    ></div>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
@@ -27,6 +29,15 @@
           </button>
           <div id="user-info" class="hidden">
             <span id="display-name"></span>
+            <button
+              id="manage-announcements-button"
+              class="icon-button"
+              type="button"
+              title="Manage announcements"
+            >
+              <span aria-hidden="true">📢</span>
+              <span>Announcements</span>
+            </button>
             <button id="logout-button">Logout</button>
           </div>
         </div>
@@ -135,6 +146,82 @@
           <button type="submit">Login</button>
         </form>
         <div id="login-message" class="hidden message"></div>
+      </div>
+    </div>
+
+    <!-- Manage Announcements Modal -->
+    <div id="announcements-modal" class="modal hidden">
+      <div class="modal-content announcements-modal-content">
+        <span class="close-announcements-modal" aria-label="Close">&times;</span>
+        <h3>Manage Announcements</h3>
+        <p class="announcements-subtitle">
+          Create, edit, or remove the messages shown at the top of the site.
+        </p>
+
+        <div id="announcements-message" class="hidden message"></div>
+
+        <div class="announcements-layout">
+          <div class="announcements-list-section">
+            <div class="announcements-list-header">
+              <h4>Existing announcements</h4>
+              <button
+                id="new-announcement-button"
+                type="button"
+                class="primary-btn small-btn"
+              >
+                + New
+              </button>
+            </div>
+            <div id="announcements-list" class="announcements-list">
+              <p class="announcements-empty">Loading...</p>
+            </div>
+          </div>
+
+          <div class="announcements-form-section">
+            <h4 id="announcement-form-title">New announcement</h4>
+            <form id="announcement-form">
+              <input type="hidden" id="announcement-id" value="" />
+              <div class="form-group">
+                <label for="announcement-message-input">Message</label>
+                <textarea
+                  id="announcement-message-input"
+                  rows="3"
+                  maxlength="500"
+                  required
+                  placeholder="Enter the announcement message..."
+                ></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="announcement-starts-at">
+                    Start date <span class="optional-label">(optional)</span>
+                  </label>
+                  <input type="datetime-local" id="announcement-starts-at" />
+                </div>
+                <div class="form-group">
+                  <label for="announcement-expires-at">
+                    Expiration date <span class="required-label">*</span>
+                  </label>
+                  <input
+                    type="datetime-local"
+                    id="announcement-expires-at"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button
+                  type="button"
+                  id="cancel-announcement-edit"
+                  class="cancel-btn"
+                >
+                  Cancel
+                </button>
+                <button type="submit" class="primary-btn">Save</button>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
 
